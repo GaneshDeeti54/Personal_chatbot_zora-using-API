@@ -1,32 +1,58 @@
-# ZORA — Ganesh Deeti Lab
+# Personal Chatbot — ZORA
 
-This project is a small frontend and serverless backend that uses Google's Gemini generative API to produce personalised ZORA assistant conversations.
+This repository contains the latest version of the ZORA voice-first personal chatbot.
 
-Netlify deployment (serverless)
+The app includes:
+- `index.html` frontend UI
+- `script.js` voice/chat interaction logic
+- `server.js` local Express backend for development
+- `netlify/functions/` serverless endpoints for production
+- `netlify.toml` deployment config
 
-1. Create a GitHub repository and push this project.
-2. On Netlify, choose "Add new site" → "Import from Git" and connect your GitHub repo.
-3. In Netlify site settings, under "Build & deploy" → "Environment", add `GEMINI_API_KEY` with your Gemini API key.
-4. Deploy. Netlify will install dependencies and publish the site. The site URL will be provided by Netlify after deploy.
+## What changed
+- Switched from Gemini to OpenRouter for backend AI calls
+- UI is built for a chatbot experience with voice controls
+- Deployment is configured for Netlify using serverless functions
 
-Notes
-- Serverless functions are in `netlify/functions/` (`generate-futureme` and `chat-futureme`), but the assistant and internal brand are now fully ZORA.
-- The frontend is served from the project root; Netlify's `netlify.toml` is configured to publish the root and use the functions directory.
-- Do NOT commit any sensitive keys; use Netlify environment variables.
+## Local setup
+1. Copy `.env.example` to `.env` (or create `.env` manually).
+2. Add your OpenRouter key:
 
-Local testing
+```env
+OPENROUTER_API_KEY=sk-or-...
+PORT=5000
+```
 
-1. Ensure `.env` contains `GEMINI_API_KEY` for local server testing (already present during development).
-2. Run locally with:
+3. Install dependencies:
 
 ```bash
 npm install
+```
+
+4. Run locally:
+
+```bash
 npm run dev
 ```
 
-3. Open http://localhost:5000 and use the UI.
+5. Open `http://localhost:5000`
 
-Want me to push and connect?
-- I can create the git commits here locally and show the exact commands to push to your GitHub repo and connect Netlify (I cannot push to your GitHub without your credentials).
+## Netlify deployment
+1. Create a GitHub repository and push this project.
+2. In Netlify, select **Add new site** → **Import from Git**.
+3. Connect the repository and use `.` as the publish directory.
+4. In Netlify site settings, add environment variable:
 
-Built with ❤ by Ganesh Deeti Lab
+```text
+OPENROUTER_API_KEY
+```
+
+5. Deploy the site.
+
+## Notes
+- Do not commit secrets like API keys.
+- The serverless functions are in `netlify/functions/`.
+- The app uses OpenRouter's `/api/v1/chat/completions` endpoint.
+
+## Optional
+If you want, I can help you add a GitHub remote and push this repository directly to your account.
